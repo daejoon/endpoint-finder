@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+## [1.1.3]
+
+- Replace the plugin icon inherited from RestfulHelper with a new Endpoint Finder icon, and add a dark theme variant so it stays visible in dark IDE themes
+
 ## [1.1.2]
 
 - Replace deprecated `toLightAnnotation` with `UAnnotation.javaPsi` when reading Kotlin request mapping annotations
