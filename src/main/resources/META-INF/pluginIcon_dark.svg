@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+    <!-- 렌즈 안쪽: 검색으로 찾은 endpoint 목록(HTTP method 아이콘 색상 GET·POST·PUT 재사용) -->
+    <circle cx="16.5" cy="16.5" r="10" fill="#548AF7" fill-opacity="0.15"/>
+    <rect x="10.5" y="11" width="12" height="3" rx="1.5" fill="#61AFFE"/>
+    <rect x="10.5" y="15" width="9" height="3" rx="1.5" fill="#49CC90"/>
+    <rect x="10.5" y="19" width="10.5" height="3" rx="1.5" fill="#FCA130"/>
+    <!-- 돋보기 테두리와 손잡이 -->
+    <circle cx="16.5" cy="16.5" r="11.5" fill="none" stroke="#548AF7" stroke-width="3.5"/>
+    <line x1="25" y1="25" x2="35" y2="35" stroke="#548AF7" stroke-width="5" stroke-linecap="round"/>
+</svg>
