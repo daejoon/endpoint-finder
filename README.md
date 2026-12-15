@@ -6,6 +6,8 @@
 
 <p align="center">
 <a href="https://github.com/daejoon/endpoint-finder/actions"><img src="https://github.com/daejoon/endpoint-finder/workflows/Build/badge.svg"></a>
+<a href="https://plugins.jetbrains.com/plugin/36452-endpoint-finder"><img src="https://img.shields.io/jetbrains/plugin/v/36452-endpoint-finder.svg" alt="Version"></a>
+<a href="https://plugins.jetbrains.com/plugin/36452-endpoint-finder"><img src="https://img.shields.io/jetbrains/plugin/d/36452-endpoint-finder.svg" alt="Downloads"></a>
 </p>
 
 <!-- Plugin description -->
