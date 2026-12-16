@@ -50,36 +50,31 @@ interface MappingAnnotation {
             Options::class.java.simpleName,
             Patch::class.java.simpleName,
             Post::class.java.simpleName,
-            Put::class.java.simpleName
+            Put::class.java.simpleName,
         )
 
-        fun mappingAnnotation(annotationName: String, psiAnnotation: PsiAnnotation): MappingAnnotation {
-            return when (annotationName) {
-                RequestMapping::class.java.simpleName -> RequestMapping(psiAnnotation)
-                GetMapping::class.java.simpleName -> GetMapping(psiAnnotation)
-                PostMapping::class.java.simpleName -> PostMapping(psiAnnotation)
-                PutMapping::class.java.simpleName -> PutMapping(psiAnnotation)
-                PatchMapping::class.java.simpleName -> PatchMapping(psiAnnotation)
-                DeleteMapping::class.java.simpleName -> DeleteMapping(psiAnnotation)
-
-                GET::class.java.simpleName -> GET(psiAnnotation)
-                PUT::class.java.simpleName -> PUT(psiAnnotation)
-                POST::class.java.simpleName -> POST(psiAnnotation)
-                OPTIONS::class.java.simpleName -> OPTIONS(psiAnnotation)
-                HEAD::class.java.simpleName -> HEAD(psiAnnotation)
-                DELETE::class.java.simpleName -> DELETE(psiAnnotation)
-                PATCH::class.java.simpleName -> PATCH(psiAnnotation)
-
-                Get::class.java.simpleName -> Get(psiAnnotation)
-                Put::class.java.simpleName -> Put(psiAnnotation)
-                Post::class.java.simpleName -> Post(psiAnnotation)
-                Options::class.java.simpleName -> Options(psiAnnotation)
-                Head::class.java.simpleName -> Head(psiAnnotation)
-                Delete::class.java.simpleName -> Delete(psiAnnotation)
-                Patch::class.java.simpleName -> Patch(psiAnnotation)
-
-                else -> UnknownAnnotation
-            }
+        fun mappingAnnotation(annotationName: String, psiAnnotation: PsiAnnotation): MappingAnnotation = when (annotationName) {
+            RequestMapping::class.java.simpleName -> RequestMapping(psiAnnotation)
+            GetMapping::class.java.simpleName -> GetMapping(psiAnnotation)
+            PostMapping::class.java.simpleName -> PostMapping(psiAnnotation)
+            PutMapping::class.java.simpleName -> PutMapping(psiAnnotation)
+            PatchMapping::class.java.simpleName -> PatchMapping(psiAnnotation)
+            DeleteMapping::class.java.simpleName -> DeleteMapping(psiAnnotation)
+            GET::class.java.simpleName -> GET(psiAnnotation)
+            PUT::class.java.simpleName -> PUT(psiAnnotation)
+            POST::class.java.simpleName -> POST(psiAnnotation)
+            OPTIONS::class.java.simpleName -> OPTIONS(psiAnnotation)
+            HEAD::class.java.simpleName -> HEAD(psiAnnotation)
+            DELETE::class.java.simpleName -> DELETE(psiAnnotation)
+            PATCH::class.java.simpleName -> PATCH(psiAnnotation)
+            Get::class.java.simpleName -> Get(psiAnnotation)
+            Put::class.java.simpleName -> Put(psiAnnotation)
+            Post::class.java.simpleName -> Post(psiAnnotation)
+            Options::class.java.simpleName -> Options(psiAnnotation)
+            Head::class.java.simpleName -> Head(psiAnnotation)
+            Delete::class.java.simpleName -> Delete(psiAnnotation)
+            Patch::class.java.simpleName -> Patch(psiAnnotation)
+            else -> UnknownAnnotation
         }
     }
 }

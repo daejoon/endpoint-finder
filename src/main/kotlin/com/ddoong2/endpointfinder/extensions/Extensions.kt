@@ -8,7 +8,5 @@ object Extensions {
     private const val EXTENSION_POINT_NAME = "com.ddoong2.endpointfinder.requestMappingContributor"
     private val extensionPoints = ExtensionPointName.create<ChooseByNameContributor>(EXTENSION_POINT_NAME)
 
-    fun getExtensions(): List<ChooseByNameContributor> {
-        return extensionPoints.extensionList
-    }
+    fun getExtensions(): List<ChooseByNameContributor> = extensionPoints.extensionList
 }

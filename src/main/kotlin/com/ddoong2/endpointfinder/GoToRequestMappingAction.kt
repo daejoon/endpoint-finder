@@ -7,7 +7,9 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys.PROJECT
 import com.intellij.openapi.project.DumbAware
 
-class GoToRequestMappingAction : GotoActionBase(), DumbAware {
+class GoToRequestMappingAction :
+    GotoActionBase(),
+    DumbAware {
 
     override fun gotoActionPerformed(e: AnActionEvent) {
         val project = e.getData(PROJECT) ?: return

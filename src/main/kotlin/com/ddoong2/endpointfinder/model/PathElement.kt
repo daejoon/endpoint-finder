@@ -9,10 +9,14 @@ import org.apache.commons.text.StringEscapeUtils
 class PathElement(val value: String) {
     val isPathVariable: Boolean = value.inCurlyBrackets()
 
-    fun addPathVariableType(type: String) =
-        if (isPathVariable) PathElement(value.unquoteCurlyBrackets().let { "${type.ifBlank { "String" }}:$it" }
-            .addCurlyBrackets())
-        else this
+    fun addPathVariableType(type: String) = if (isPathVariable) {
+        PathElement(
+            value.unquoteCurlyBrackets().let { "${type.ifBlank { "String" }}:$it" }
+                .addCurlyBrackets(),
+        )
+    } else {
+        this
+    }
 
     private fun compareWithPathVariable(pathElement: PathElement, searchPattern: PathElement): Boolean =
         if (pathElement.isPathVariable && searchPattern.isPathVariable) {
@@ -51,15 +55,12 @@ class PathElement(val value: String) {
         "long" -> true
         "float" -> true
         "double" -> true
-
         "Integer" -> true
         "Long" -> true
         "Float" -> true
         "Double" -> true
-
         "BigInteger" -> true
         "BigDecimal" -> true
-
         else -> false
     }
 
@@ -78,7 +79,5 @@ class PathElement(val value: String) {
         return value == other.value
     }
 
-    override fun hashCode(): Int {
-        return value.hashCode()
-    }
+    override fun hashCode(): Int = value.hashCode()
 }

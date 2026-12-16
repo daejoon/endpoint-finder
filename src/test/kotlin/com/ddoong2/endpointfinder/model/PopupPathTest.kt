@@ -34,7 +34,7 @@ class PopupPathTest {
             "PUT /a",
             "POST /a",
             "GET /a",
-            "CONNECT /a"
+            "CONNECT /a",
         )
 
         val sorted = PopupPath.sortNames(names, "")
@@ -49,7 +49,7 @@ class PopupPathTest {
                 "HEAD /a",
                 "OPTIONS /a",
                 "CONNECT /a",
-                "TRACE /a"
+                "TRACE /a",
             ),
             sorted,
         )

@@ -7,10 +7,8 @@ import com.intellij.psi.search.GlobalSearchScope
 
 class JavaRequestMappingContributor : com.ddoong2.endpointfinder.contributor.RequestMappingByNameContributor() {
 
-    override fun getAnnotationSearchers(annotationName: String, project: Project): Sequence<PsiAnnotation> {
-        return JavaAnnotationIndex
-            .getInstance()
-            .getAnnotations(annotationName, project, GlobalSearchScope.projectScope(project))
-            .asSequence()
-    }
+    override fun getAnnotationSearchers(annotationName: String, project: Project): Sequence<PsiAnnotation> = JavaAnnotationIndex
+        .getInstance()
+        .getAnnotations(annotationName, project, GlobalSearchScope.projectScope(project))
+        .asSequence()
 }

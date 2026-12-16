@@ -5,6 +5,5 @@ import com.intellij.psi.PsiBinaryExpression
 
 class PsiBinaryExpressionExtractor : PsiAnnotationValueExtractor<PsiBinaryExpression> {
 
-    override fun extract(value: PsiBinaryExpression) =
-        listOf(extractExpression(value.lOperand) + extractExpression(value.rOperand!!))
+    override fun extract(value: PsiBinaryExpression) = listOf(extractExpression(value.lOperand) + extractExpression(value.rOperand!!))
 }

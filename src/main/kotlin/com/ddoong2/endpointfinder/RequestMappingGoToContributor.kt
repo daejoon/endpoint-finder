@@ -10,25 +10,16 @@ import com.intellij.openapi.project.Project
 
 class RequestMappingGoToContributor(event: AnActionEvent) : AbstractGotoSEContributor(event) {
 
-    override fun createModel(project: Project): FilteringGotoByModel<*> {
-        return RequestMappingModel(project, Extensions.getExtensions())
-    }
+    override fun createModel(project: Project): FilteringGotoByModel<*> = RequestMappingModel(project, Extensions.getExtensions())
 
-    override fun getSortWeight(): Int {
-        return 1000
-    }
+    override fun getSortWeight(): Int = 1000
 
-    override fun getGroupName(): String {
-        return "Request mapping"
-    }
+    override fun getGroupName(): String = "Request mapping"
 
-    override fun showInFindResults(): Boolean {
-        return false
-    }
+    override fun showInFindResults(): Boolean = false
 
     class Factory : SearchEverywhereContributorFactory<Any> {
-        override fun createContributor(initEvent: AnActionEvent): SearchEverywhereContributor<Any> {
-            return RequestMappingGoToContributor(initEvent)
-        }
+        override fun createContributor(initEvent: AnActionEvent): SearchEverywhereContributor<Any> =
+            RequestMappingGoToContributor(initEvent)
     }
 }

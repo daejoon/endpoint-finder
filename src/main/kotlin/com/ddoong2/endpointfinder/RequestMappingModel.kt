@@ -10,11 +10,10 @@ import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiElement
 
 class RequestMappingModel(project: Project, contributors: List<ChooseByNameContributor>) :
-    FilteringGotoByModel<FileType>(project, contributors), DumbAware {
+    FilteringGotoByModel<FileType>(project, contributors),
+    DumbAware {
 
-    override fun getItemProvider(context: PsiElement?): ChooseByNameItemProvider {
-        return RequestMappingItemProvider()
-    }
+    override fun getItemProvider(context: PsiElement?): ChooseByNameItemProvider = RequestMappingItemProvider()
 
     override fun filterValueFor(item: NavigationItem): FileType? = null
 

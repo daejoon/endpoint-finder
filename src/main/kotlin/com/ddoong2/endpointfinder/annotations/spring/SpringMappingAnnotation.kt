@@ -14,21 +14,15 @@ import com.intellij.psi.PsiLiteralExpression
 import com.intellij.psi.PsiMethod
 import com.intellij.psi.PsiReferenceExpression
 
-abstract class SpringMappingAnnotation(
-    val psiAnnotation: PsiAnnotation,
-    private val urlFormatter: UrlFormatter = SpringUrlFormatter,
-) : MappingAnnotation {
+abstract class SpringMappingAnnotation(val psiAnnotation: PsiAnnotation, private val urlFormatter: UrlFormatter = SpringUrlFormatter) :
+    MappingAnnotation {
 
     override fun values(): List<RequestMappingItem> =
         fetchRequestMappingItem(psiAnnotation, psiAnnotation.fetchAnnotatedMethod(), extractMethod())
 
     abstract fun extractMethod(): String
 
-    private fun fetchRequestMappingItem(
-        annotation: PsiAnnotation,
-        psiMethod: PsiMethod,
-        methodName: String,
-    ): List<RequestMappingItem> {
+    private fun fetchRequestMappingItem(annotation: PsiAnnotation, psiMethod: PsiMethod, methodName: String): List<RequestMappingItem> {
         val classMappings = fetchMappingsFromClass(psiMethod)
         val methodMappings = fetchMappingsFromMethod(annotation, psiMethod)
         val paramsMappings = fetchMappingsParams(annotation)
@@ -72,7 +66,7 @@ abstract class SpringMappingAnnotation(
             .mapNotNull {
                 PathParameter(it).extractParameterNameWithType(
                     SPRING_PATH_VARIABLE_CLASS,
-                    ::extractParameterNameFromAnnotation
+                    ::extractParameterNameFromAnnotation,
                 )
             }
             .toMap()
@@ -86,30 +80,28 @@ abstract class SpringMappingAnnotation(
         val pathVariableName = annotation.findAttributeValue(NAME)
 
         val valueAttribute = extractPsiAnnotation(pathVariableValue, defaultValue)
-        return if (valueAttribute != defaultValue) valueAttribute else extractPsiAnnotation(
-            pathVariableName,
-            defaultValue
-        )
+        return if (valueAttribute != defaultValue) {
+            valueAttribute
+        } else {
+            extractPsiAnnotation(
+                pathVariableName,
+                defaultValue,
+            )
+        }
     }
 
-    private fun extractPsiAnnotation(
-        psiAnnotationMemberValue: PsiAnnotationMemberValue?,
-        defaultValue: String,
-    ): String {
-        return when (psiAnnotationMemberValue) {
+    private fun extractPsiAnnotation(psiAnnotationMemberValue: PsiAnnotationMemberValue?, defaultValue: String): String =
+        when (psiAnnotationMemberValue) {
             is PsiLiteralExpression -> {
                 val expression = PsiExpressionExtractor.extractExpression(psiAnnotationMemberValue)
                 expression.ifBlank { defaultValue }
             }
-
             is PsiReferenceExpression -> {
                 val expression = PsiExpressionExtractor.extractExpression(psiAnnotationMemberValue)
                 expression.ifBlank { defaultValue }
             }
-
             else -> defaultValue
         }
-    }
 
     companion object {
         private const val VALUE = "value"

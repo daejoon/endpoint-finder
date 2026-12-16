@@ -27,49 +27,44 @@ abstract class RequestMappingByNameContributor : ChooseByNameContributor {
 
     abstract fun getAnnotationSearchers(annotationName: String, project: Project): Sequence<PsiAnnotation>
 
-    override fun getNames(project: Project, includeNonProjectItems: Boolean): Array<String> {
-        return requestMappingItems(project)
-            .map { it.name }
-            .distinct()
-            .toTypedArray()
-    }
+    override fun getNames(project: Project, includeNonProjectItems: Boolean): Array<String> = requestMappingItems(project)
+        .map { it.name }
+        .distinct()
+        .toTypedArray()
 
-    override fun getItemsByName(
-        name: String,
-        pattern: String,
-        project: Project,
-        includeNonProjectItems: Boolean,
-    ): Array<NavigationItem> {
-        return requestMappingItems(project)
+    override fun getItemsByName(name: String, pattern: String, project: Project, includeNonProjectItems: Boolean): Array<NavigationItem> =
+        requestMappingItems(project)
             .filter { it.name == name }
             .toTypedArray()
-    }
 
     /**
      * 검색 팝업은 키 입력마다 getNames/getItemsByName을 부르므로 프로젝트 전체 스캔 결과를 캐시한다.
      * 항목이 PSI와 모듈 이름(location 문자열)을 들고 있으므로 PSI나 프로젝트 구조가 바뀌면 다시 스캔한다.
      * 동시에 들어오는 검색 요청끼리 공유 mutable 상태 없이 같은 결과를 본다.
      */
-    private fun requestMappingItems(project: Project): List<RequestMappingItem> =
-        CachedValuesManager.getManager(project).getCachedValue(project, itemsCacheKey, {
+    private fun requestMappingItems(project: Project): List<RequestMappingItem> = CachedValuesManager.getManager(project).getCachedValue(
+        project,
+        itemsCacheKey,
+        {
             CachedValueProvider.Result.create(
                 supportedAnnotations.flatMap { annotation -> findRequestMappingItems(project, annotation) },
                 PsiModificationTracker.MODIFICATION_COUNT,
                 ProjectRootManager.getInstance(project),
             )
-        }, false)
+        },
+        false,
+    )
 
-    private fun findRequestMappingItems(project: Project, annotationName: String): List<RequestMappingItem> {
-        return getAnnotationSearchers(annotationName, project)
+    private fun findRequestMappingItems(project: Project, annotationName: String): List<RequestMappingItem> =
+        getAnnotationSearchers(annotationName, project)
             .filter { it.isMethodAnnotation() }
             .filter {
                 it.qualifiedName!!.contains(MICRONAUT_PACKAGE_NAME)
-                        || it.qualifiedName!!.contains(SPRING_PACKAGE_NAME)
-                        || it.qualifiedName!!.contains(JAVAX_WS_PACKAGE)
-                        || it.qualifiedName!!.contains(JAKARTA_WS_PACKAGE)
+                    || it.qualifiedName!!.contains(SPRING_PACKAGE_NAME)
+                    || it.qualifiedName!!.contains(JAVAX_WS_PACKAGE)
+                    || it.qualifiedName!!.contains(JAKARTA_WS_PACKAGE)
             }
             .map { annotation -> mappingAnnotation(annotationName, annotation) }
             .flatMap { mappingAnnotation -> mappingAnnotation.values().asSequence() }
             .toList()
-    }
 }

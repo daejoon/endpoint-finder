@@ -37,9 +37,7 @@ open class RequestMappingItemProvider : ChooseByNameItemProvider {
         return processByNames(base, everywhere, indicator, consumer, namesList, parameters)
     }
 
-    override fun filterNames(base: ChooseByNameViewModel, names: Array<String>, pattern: String): List<String> {
-        return emptyList()
-    }
+    override fun filterNames(base: ChooseByNameViewModel, names: Array<String>, pattern: String): List<String> = emptyList()
 
     companion object {
         private fun getSortedResults(
@@ -65,7 +63,7 @@ open class RequestMappingItemProvider : ChooseByNameItemProvider {
                         }
                         return@processNames false
                     },
-                    parameters
+                    parameters,
                 )
             }
 
@@ -86,11 +84,15 @@ open class RequestMappingItemProvider : ChooseByNameItemProvider {
             val model = base.model
             for (name in namesList) {
                 indicator.checkCanceled()
-                val elements = if (model is ContributorsBasedGotoByModel) model.getElementsByName(
-                    name,
-                    parameters,
-                    indicator
-                ) else model.getElementsByName(name, everywhere, parameters.completePattern)
+                val elements = if (model is ContributorsBasedGotoByModel) {
+                    model.getElementsByName(
+                        name,
+                        parameters,
+                        indicator,
+                    )
+                } else {
+                    model.getElementsByName(name, everywhere, parameters.completePattern)
+                }
                 if (elements.size > 1) {
                     sameNameElements.clear()
                     qualifierMatchResults.clear()
@@ -107,7 +109,6 @@ open class RequestMappingItemProvider : ChooseByNameItemProvider {
         }
 
         private fun matches(name: String?, pattern: String): Boolean {
-
             if (name == null) {
                 return false
             }

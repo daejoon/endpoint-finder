@@ -72,15 +72,22 @@ class PopupPath(popupItem: String) {
             // 빈 검색어나 "/"는 모든 경로와 일치하므로 정확도 없이 경로명 → Method 순으로만 정렬한다.
             val ignoreAccuracy = normalizedPattern.isEmpty()
             // IntelliJ Go To File처럼 경로 맨 앞부터 일치하면 큰 가산점(start match)을 준다. 경로와 맞춰 검색어의 선행 '/'도 뗀다.
-            val matcher = if (ignoreAccuracy) null else NameUtil.buildMatcher("*" + collapsedPattern.removePrefix("/"))
-                .withMatchingMode(MatchingMode.IGNORE_CASE)
-                .preferringStartMatches()
-                .build()
+            val matcher = if (ignoreAccuracy) {
+                null
+            } else {
+                NameUtil.buildMatcher("*" + collapsedPattern.removePrefix("/"))
+                    .withMatchingMode(MatchingMode.IGNORE_CASE)
+                    .preferringStartMatches()
+                    .build()
+            }
             return names.map { name ->
                 checkCanceled()
                 val popupPath = PopupPath(name)
-                if (matcher == null) SortKey(name, popupPath, MatchTier.EXACT, 0)
-                else SortKey(name, popupPath, popupPath.matchTier(normalizedPattern), popupPath.matchingDegree(matcher))
+                if (matcher == null) {
+                    SortKey(name, popupPath, MatchTier.EXACT, 0)
+                } else {
+                    SortKey(name, popupPath, popupPath.matchTier(normalizedPattern), popupPath.matchingDegree(matcher))
+                }
             }
                 .sortedWith(sortKeyComparator)
                 .map { it.name }

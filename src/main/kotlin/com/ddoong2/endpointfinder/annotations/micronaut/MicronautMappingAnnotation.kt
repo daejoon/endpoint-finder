@@ -24,30 +24,23 @@ abstract class MicronautMappingAnnotation(
 
     abstract fun extractMethod(): String
 
-    private fun fetchRequestMappingItem(
-        annotation: PsiAnnotation,
-        psiMethod: PsiMethod,
-        method: String,
-    ): List<RequestMappingItem> {
+    private fun fetchRequestMappingItem(annotation: PsiAnnotation, psiMethod: PsiMethod, method: String): List<RequestMappingItem> {
         val classMapping = fetchMappingFromClass(psiMethod)
         val methodMapping = fetchMappingFromMethod(annotation, psiMethod)
         return listOf(RequestMappingItem(psiMethod, urlFormatter.format(classMapping, methodMapping), method))
     }
 
-    private fun fetchMappingFromClass(psiMethod: PsiMethod): String {
-        return psiMethod
-            .containingClass
-            ?.modifierList
-            ?.annotations
-            ?.flatMap { extractPathFromMicronautPsiAnnotations(it) }
-            ?.firstOrNull() ?: ""
-    }
+    private fun fetchMappingFromClass(psiMethod: PsiMethod): String = psiMethod
+        .containingClass
+        ?.modifierList
+        ?.annotations
+        ?.flatMap { extractPathFromMicronautPsiAnnotations(it) }
+        ?.firstOrNull() ?: ""
 
-    private fun extractPathFromMicronautPsiAnnotations(psiAnnotation: PsiAnnotation) =
-        when (psiAnnotation.qualifiedName) {
-            CONTROLLER_ANNOTATION -> PathAnnotation(psiAnnotation).fetchMappings(ATTRIBUTE_NAME)
-            else -> emptyList()
-        }
+    private fun extractPathFromMicronautPsiAnnotations(psiAnnotation: PsiAnnotation) = when (psiAnnotation.qualifiedName) {
+        CONTROLLER_ANNOTATION -> PathAnnotation(psiAnnotation).fetchMappings(ATTRIBUTE_NAME)
+        else -> emptyList()
+    }
 
     private fun fetchMappingFromMethod(annotation: PsiAnnotation, method: PsiMethod): String {
         val parametersNameWithType = method
@@ -56,7 +49,7 @@ abstract class MicronautMappingAnnotation(
             .mapNotNull {
                 PathParameter(it).extractParameterNameWithType(
                     PATH_VARIABLE_ANNOTATION,
-                    ::extractParameterNameFromAnnotation
+                    ::extractParameterNameFromAnnotation,
                 )
                     ?: Pair(it.name, it.type.presentableText.unquote())
             }
@@ -67,21 +60,18 @@ abstract class MicronautMappingAnnotation(
             .firstOrNull() ?: ""
     }
 
-    private fun extractParameterNameFromAnnotation(annotation: PsiAnnotation, defaultValue: String): String {
-        return when (val pathVariableValue = annotation.findAttributeValue(ATTRIBUTE_NAME)) {
+    private fun extractParameterNameFromAnnotation(annotation: PsiAnnotation, defaultValue: String): String =
+        when (val pathVariableValue = annotation.findAttributeValue(ATTRIBUTE_NAME)) {
             is PsiLiteralExpression -> {
                 val expression = extractExpression(pathVariableValue)
                 expression.ifBlank { defaultValue }
             }
-
             is PsiReferenceExpression -> {
                 val expression = extractExpression(pathVariableValue)
                 expression.ifBlank { defaultValue }
             }
-
             else -> defaultValue
         }
-    }
 
     companion object {
         private const val CONTROLLER_ANNOTATION = "io.micronaut.http.annotation.Controller"

@@ -13,18 +13,15 @@ import com.intellij.psi.PsiLiteralExpression
 import com.intellij.psi.PsiMethod
 import com.intellij.psi.PsiReferenceExpression
 
-abstract class WsMappingAnnotation(
-    private val psiAnnotation: PsiAnnotation,
-    private val urlFormatter: UrlFormatter = WsUrlFormatter,
-) : MappingAnnotation {
+abstract class WsMappingAnnotation(private val psiAnnotation: PsiAnnotation, private val urlFormatter: UrlFormatter = WsUrlFormatter) :
+    MappingAnnotation {
 
     // psiAnnotation의 qualifiedName에서 javax/jakarta 네임스페이스를 자동 감지
     private val namespace: String = detectNamespace()
     private val pathAnnotation: String = "$namespace.Path"
     private val pathParamAnnotation: String = "$namespace.PathParam"
 
-    override fun values(): List<RequestMappingItem> =
-        fetchRequestMappingItem(psiAnnotation.fetchAnnotatedMethod(), extractMethod())
+    override fun values(): List<RequestMappingItem> = fetchRequestMappingItem(psiAnnotation.fetchAnnotatedMethod(), extractMethod())
 
     abstract fun extractMethod(): String
 
@@ -34,15 +31,13 @@ abstract class WsMappingAnnotation(
         return listOf(RequestMappingItem(psiMethod, urlFormatter.format(classMapping, methodMapping), method))
     }
 
-    private fun fetchMappingFromClass(psiMethod: PsiMethod): String {
-        return psiMethod
-            .containingClass
-            ?.modifierList
-            ?.annotations
-            ?.filter { it.qualifiedName == pathAnnotation }
-            ?.flatMap { PathAnnotation(it).fetchMappings(ATTRIBUTE_NAME) }
-            ?.firstOrNull() ?: ""
-    }
+    private fun fetchMappingFromClass(psiMethod: PsiMethod): String = psiMethod
+        .containingClass
+        ?.modifierList
+        ?.annotations
+        ?.filter { it.qualifiedName == pathAnnotation }
+        ?.flatMap { PathAnnotation(it).fetchMappings(ATTRIBUTE_NAME) }
+        ?.firstOrNull() ?: ""
 
     private fun fetchMappingFromMethod(method: PsiMethod): String {
         val parametersNameWithType = method
@@ -51,7 +46,7 @@ abstract class WsMappingAnnotation(
             .mapNotNull {
                 PathParameter(it).extractParameterNameWithType(
                     pathParamAnnotation,
-                    ::extractParameterNameFromAnnotation
+                    ::extractParameterNameFromAnnotation,
                 )
             }
             .toMap()
@@ -65,21 +60,18 @@ abstract class WsMappingAnnotation(
             .firstOrNull() ?: ""
     }
 
-    private fun extractParameterNameFromAnnotation(annotation: PsiAnnotation, defaultValue: String): String {
-        return when (val pathVariableValue = annotation.findAttributeValue(ATTRIBUTE_NAME)) {
+    private fun extractParameterNameFromAnnotation(annotation: PsiAnnotation, defaultValue: String): String =
+        when (val pathVariableValue = annotation.findAttributeValue(ATTRIBUTE_NAME)) {
             is PsiLiteralExpression -> {
                 val expression = extractExpression(pathVariableValue)
                 expression.ifBlank { defaultValue }
             }
-
             is PsiReferenceExpression -> {
                 val expression = extractExpression(pathVariableValue)
                 expression.ifBlank { defaultValue }
             }
-
             else -> defaultValue
         }
-    }
 
     // 어노테이션의 FQCN 접두사로 jakarta/javax 네임스페이스를 판별
     private fun detectNamespace(): String {
