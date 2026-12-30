@@ -69,12 +69,12 @@ class RequestMappingItem(val psiElement: PsiElement, private val urlPath: String
         // 호출자가 read access를 가진 상태(검색 contributor의 read action)에서 생성 시 한 번만 호출된다.
         fun computeLocationString(psiElement: PsiElement): String = when (psiElement) {
             is PsiMethod -> (
-                psiElement.containingClass?.name ?: psiElement.containingFile?.name
+                    psiElement.containingClass?.name ?: psiElement.containingFile?.name
                     ?: "unknownFile"
-                ) + "." + psiElement.name + presentModuleName(psiElement)
+                    ) + "." + psiElement.name + presentModuleName(psiElement)
             is PsiClass ->
                 psiElement.name ?: psiElement.containingFile?.name
-                    ?: ("unknownFile" + presentModuleName(psiElement))
+                ?: ("unknownFile" + presentModuleName(psiElement))
             else -> "unknownLocation"
         }
 
