@@ -45,11 +45,13 @@ RestfulHelper is no longer maintained, so development continues here.
   - MacOS: ```Cmd + Back slash```
   - Linux: ```Ctrl + Back slash```
   - Windows: ```Ctrl + Back slash```
-- Navigate (menu bar) -> Request mapping
+- Navigate (menu bar) -> Request Mapping
 
 <!-- Plugin description end -->
 
 ## Installation ⏳
+
+Requires IntelliJ IDEA 2026.1 (build 261) or later.
 
 - Using IDE built-in plugin system:
   
@@ -58,7 +60,7 @@ RestfulHelper is no longer maintained, so development continues here.
   
 - Manually:
 
-  Download the [latest release](https://github.com/daejoon/endpoint-finder/releases/latest) and install it manually using
+  Download the latest version from [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36452-endpoint-finder/versions) and install it manually using
   <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
 
 ## Credits 🙏
